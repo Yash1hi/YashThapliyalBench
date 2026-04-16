@@ -18,10 +18,10 @@ Companion repo for the blog post **["Opus 4.7 Became Unbelievably Better at Web 
   - `restore-sites.ts` — pulls generated HTML/CSS/JS back out of Scorecard records into disk.
   - `site-utils.ts` — link-aliveness probe and site bundling.
   - `reset.ts`, `tasks.ts`, `config.ts` — plumbing.
-- **`sites/`** — the three generated personal-site outputs from the run the blog discusses:
-  - `sites/opus-4-7/`
-  - `sites/opus-4-6/`
-  - `sites/haiku-4-5/`
+- **`sites/`** — the three generated personal-site outputs from the run the blog discusses, each with its merged Scorecard OTel trace:
+  - `sites/opus-4-7/` — `index.html` + `style.css` + `script.js` + `trace.json` + `RUN.md`
+  - `sites/opus-4-6/` — same layout
+  - `sites/haiku-4-5/` — `index.html` + `trace.json` + `RUN.md`
 
 ## View the three generated sites
 
@@ -34,6 +34,22 @@ python3 -m http.server --directory sites/haiku-4-5 8083
 ```
 
 Then open `localhost:8081`, `:8082`, `:8083` side-by-side.
+
+## Traces
+
+Every `sites/<model>/trace.json` is the raw OTel span tree captured by Scorecard for that agent session — every `claude_code.llm_request`, every `claude_code.tool` call with inputs/outputs, every status update, nested under a `Session Root`. Span counts:
+
+| | Opus 4.7 | Opus 4.6 | Haiku 4.5 |
+|---|---:|---:|---:|
+| LLM calls | 25 | 48 | 20 |
+| tool executions | 12 | 32 | 11 |
+| total spans | 62 | 145 | 54 |
+
+You can also view them with the full Scorecard UI (inputs/outputs, cost, latency per span, conversation view):
+
+- Opus 4.7 → https://app.scorecard.io/projects/1231/runs/183893
+- Opus 4.6 → https://app.scorecard.io/projects/1231/runs/183901
+- Haiku 4.5 → https://app.scorecard.io/projects/1231/runs/183922
 
 ## Reproduce the benchmark
 
