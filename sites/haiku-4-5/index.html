@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yash Thapliyal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0a0e27;
+            --accent-color: #6366f1;
+            --text-light: #e4e4e7;
+            --text-muted: #a1a1aa;
+            --bg-secondary: #18182b;
+            --border-color: #3f3f46;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--primary-color);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-left: 2rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(10, 14, 39, 0) 100%);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-color) 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content .role {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(99, 102, 241, 0.1);
+            transform: translateY(-2px);
+        }
+
+        section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        .about-content {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .about-card {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .about-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-4px);
+        }
+
+        .about-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--accent-color);
+        }
+
+        .about-card p {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .education {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .education-item {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 0.5rem;
+        }
+
+        .education-item h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .education-item .degree {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .education-item .meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .link-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            color: var(--text-light);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .link-card:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--accent-color);
+            transform: translateY(-4px);
+            color: var(--accent-color);
+        }
+
+        .link-card .platform {
+            font-size: 2rem;
+        }
+
+        .link-card .name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 640px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav a {
+                margin-left: 0;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#hero" style="font-weight: 700; font-size: 1.1rem;">Yash Thapliyal</a>
+            <div>
+                <a href="#about">About</a>
+                <a href="#background">Background</a>
+                <a href="#links">Links</a>
+            </div>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Yash Thapliyal</h1>
+            <p class="role">Founding Software Engineer at Scorecard</p>
+            <p>Building AI evaluation infrastructure. Passionate about large language models, generative AI, and innovative technology.</p>
+            <div class="hero-cta">
+                <a href="#links" class="btn btn-primary">Get in Touch</a>
+                <a href="#background" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About</h2>
+        <div class="about-content">
+            <div class="about-card">
+                <h3>Current Focus</h3>
+                <p>As a founding software engineer at Scorecard, Yash works on building trust infrastructure for AI agents. Scorecard is solving the critical challenge of AI evaluation at scale — enabling teams to test edge cases, measure safety, and validate performance before production deployment.</p>
+            </div>
+            <div class="about-card">
+                <h3>Expertise</h3>
+                <p>Specializing in large language models, machine learning, and AI systems. Passionate about personal superintelligence, world models, multi-agent systems, and multimodal AI. Proficient in Python, Java, C++, JavaScript, and TypeScript, with deep experience in PyTorch, TensorFlow, JAX, and AI frameworks like LangChain and Hugging Face.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="background">
+        <h2>Education & Experience</h2>
+        <div class="education">
+            <div class="education-item">
+                <h4>Scorecard</h4>
+                <div class="degree">Founding Software Engineer</div>
+                <div class="meta">AI Evaluation Platform • Current</div>
+                <p style="margin-top: 0.75rem; color: var(--text-muted);">Building evaluation infrastructure for AI agents to address the challenges of testing, safety measurement, and performance validation at scale.</p>
+            </div>
+            <div class="education-item">
+                <h4>University of California, Berkeley</h4>
+                <div class="degree">EECS (Electrical Engineering and Computer Sciences)</div>
+                <div class="meta">Completed</div>
+            </div>
+            <div class="education-item">
+                <h4>University of Colorado Boulder</h4>
+                <div class="degree">Computer Science</div>
+                <div class="meta">Graduate Recognition, 2025</div>
+            </div>
+            <div class="education-item">
+                <h4>Experience</h4>
+                <div class="degree">Previous internships and projects in AI/ML</div>
+                <div class="meta">Amazon, C.Light Technologies, smartQED</div>
+                <p style="margin-top: 0.75rem; color: var(--text-muted);">Focused on software engineering, AI development, and innovative technology solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="links">
+        <h2>Connect</h2>
+        <div class="links-grid">
+            <a href="https://github.com/YashDThapliyal" class="link-card" target="_blank" rel="noopener noreferrer">
+                <div class="platform">💻</div>
+                <div class="name">GitHub</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted);">@YashDThapliyal</div>
+            </a>
+            <a href="https://www.linkedin.com/in/yash1hi/" class="link-card" target="_blank" rel="noopener noreferrer">
+                <div class="platform">🔗</div>
+                <div class="name">LinkedIn</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted);">@yash1hi</div>
+            </a>
+            <a href="https://yashdthapliyal.github.io/" class="link-card" target="_blank" rel="noopener noreferrer">
+                <div class="platform">🎨</div>
+                <div class="name">Portfolio</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted);">GitHub Pages</div>
+            </a>
+            <a href="https://www.yashthapliyal.com/" class="link-card" target="_blank" rel="noopener noreferrer">
+                <div class="platform">🌐</div>
+                <div class="name">Website</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted);">yashthapliyal.com</div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Yash Thapliyal. Building the future of AI evaluation.</p>
+    </footer>
+</body>
+</html>

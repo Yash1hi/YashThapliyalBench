@@ -1,0 +1,9 @@
+node_modules
+.env
+.env.local
+workspace
+restored
+eval.log
+*.log
+.DS_Store
+dist
