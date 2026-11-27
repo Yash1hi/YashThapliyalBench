@@ -2,7 +2,7 @@
 
 A small agentic-coding benchmark that runs the same Claude Agent SDK harness against **Haiku 4.5**, **Opus 4.6**, and **Opus 4.7** — holding the system, tools, prompts, and workspace setup constant so the only independent variable is the model.
 
-Companion repo for the blog post **["Opus 4.7 Became Unbelievably Better at Web Design"](https://www.scorecard.io/)**.
+Companion repo for the blog post **["Opus 4.7 Became Unbelievably Better at Web Design"](https://yashthapliyal.com/blog/opus-4-7-web-design)**.
 
 ## What's in here
 
